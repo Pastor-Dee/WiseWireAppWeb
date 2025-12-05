@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>WiseWire SignalSense: Comparison Plans</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#16a34a" />
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 1rem;
+      background: #f3f4f6;
+    }
+    .app {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e5e7eb;
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 1.7rem;
+      text-align: center;
+      color: #14532d; /* deep green */
+    }
+    .tagline {
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      margin-bottom: 0.3rem;
+      color: #4c1d95; /* purple accent */
+    }
+    .small {
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+    .intro {
+      text-align: center;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+      color: #4b5563;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 1rem;
+    }
+    .control {
+      flex: 1 1 150px;
+      min-width: 150px;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      color: #111827;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+      font-weight: 500;
+      color: #374151;
+    }
+    select, input[type="checkbox"], button {
+      font-size: 0.95rem;
+    }
+    button {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #15803d;
+      background: #16a34a;
+      color: white;
+      cursor: pointer;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(22, 163, 74, 0.4);
+    }
+    button:hover { background: #15803d; }
+    button:active {
+      background: #166534;
+      box-shadow: none;
+    }
+
+    .summary {
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      border-radius: 12px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+    }
+    .summary-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #312e81;
+    }
+    .summary-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .summary-card {
+      flex: 1 1 180px;
+      min-width: 180px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid #e0e7ff;
+      font-size: 0.8rem;
+    }
+    .summary-card strong {
+      display: block;
+      margin-bottom: 0.1rem;
+      color: #14532d;
+    }
+    .summary-price {
+      font-weight: 700;
+      color: #16a34a;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+    }
+    th, td {
+      border-bottom: 1px solid #e5e7eb;
+      padding: 0.5rem 0.4rem;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #4b5563;
+      background: #f9fafb;
+    }
+    tr:hover { background: #f9fafb; }
+
+    .pill {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      border: 1px solid #d1d5db;
+      margin-right: 0.25rem;
+      white-space: nowrap;
+    }
+    .pill-major { border-color: #16a34a; color: #14532d; }
+    .pill-mvno { border-color: #7c3aed; color: #4c1d95; }
+    .pill-senior { border-color: #22c55e; color: #166534; }
+    .pill-florida { border-color: #f97316; color: #c2410c; }
+
+    .price { font-weight: 700; }
+
+    textarea.plan-notes {
+      width: 100%;
+      min-height: 3rem;
+      font-size: 0.8rem;
+      font-family: inherit;
+      padding: 0.3rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      resize: vertical;
+      background: #f9fafb;
+    }
+
+    .favorite-star {
+      cursor: pointer;
+      font-size: 1.1rem;
+      margin-right: 0.3rem;
+      color: #d1d5db;
+      vertical-align: middle;
+    }
+    .favorite-star.on {
+      color: #fbbf24;
+      text-shadow: 0 0 2px rgba(0,0,0,0.2);
+    }
+
+    .contact-links a {
+      display: inline-block;
+      margin-right: 0.25rem;
+      font-size: 0.75rem;
+      text-decoration: none;
+      color: #2563eb;
+    }
+    .contact-links a:hover { text-decoration: underline; }
+
+    .export-section { margin-top: 1.5rem; }
+    #exportOutput {
+      width: 100%;
+      min-height: 6rem;
+      font-size: 0.8rem;
+      font-family: monospace;
+      padding: 0.5rem;
+      border-radius: 8px;
+      border: 1px solid #d1d5db;
+      resize: vertical;
+      background: #f9fafb;
+    }
+
+    @media (max-width: 900px) {
+      th:nth-child(4), td:nth-child(4) { display: none; } /* premium/hotspot */
+    }
+    @media (max-width: 750px) {
+      th:nth-child(3), td:nth-child(3) { display: none; } /* unlimited & slowing */
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <h1>WiseWire SignalSense: Comparison Plans</h1>
+    <div class="tagline">Your guide to better plans, better prices, better service.</div>
+    <p class="intro">
+      WiseWire SignalSense helps you compare cell plans side-by-side. Adjust your filters,
+      check 55+ options, mark favorites, jot notes, and see contact info so you can call
+      or visit the carrier when you’re ready. Always confirm final prices and promos
+      on the carrier’s website.
+    </p>
+
+    <div class="controls">
+      <div class="control">
+        <label for="lineCount">How many lines?</label>
+        <select id="lineCount">
+          <option value="1">1 line</option>
+          <option value="2" selected>2 lines</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="isSenior">Are you 55+?</label>
+        <div class="checkbox-label">
+          <input type="checkbox" id="isSenior" checked />
+          <span>Yes, show 55+ pricing when available</span>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="majorOnly">Carriers to show</label>
+        <div class="checkbox-label">
+          <input type="checkbox" id="majorOnly" checked />
+          <span>Only major (AT&amp;T / Verizon / T-Mobile)</span>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="unlimitedOnly">Plan type</label>
+        <div class="checkbox-label">
+          <input type="checkbox" id="unlimitedOnly" checked />
+          <span>Show unlimited data plans only</span>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="favoritesOnly">Favorites</label>
+        <div class="checkbox-label">
+          <input type="checkbox" id="favoritesOnly" />
+          <span>Show favorites only</span>
+        </div>
+      </div>
+
+      <div class="control">
+        <label for="includeFlorida">Location-specific plans</label>
+        <div class="checkbox-label">
+          <input type="checkbox" id="includeFlorida" />
+          <span>Include Florida-only plans (Verizon 55+)</span>
+        </div>
+      </div>
+
+      <div class="control" style="display:flex; flex-direction:column; align-items:flex-end; justify-content:flex-end; gap:0.35rem;">
+        <div>
+          <button id="refreshBtn" type="button">Refresh Plan Data</button>
+          <button id="exportBtn" type="button" style="margin-left:0.4rem;">
+            Export my notes
+          </button>
+        </div>
+        <span id="lastRefreshed" class="small"></span>
+      </div>
+    </div>
+
+    <div id="summary" class="summary">
+      <div class="summary-title">Top 3 cheapest plans for your selection:</div>
+      <div class="summary-items"></div>
+      <div class="small" id="summaryHint"></div>
+    </div>
+
+    <table id="plansTable">
+      <thead>
+        <tr>
+          <th>Carrier / Plan</th>
+          <th>Monthly price<br><span class="small">(for your selection)</span></th>
+          <th>Unlimited &amp; slowing</th>
+          <th>Premium / hotspot info</th>
+          <th>Std. 2-line price</th>
+          <th>55+ 2-line price</th>
+          <th>Contact &amp; hours</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="export-section">
+      <label for="exportOutput" class="small">
+        Exported notes (you can copy, print, or paste this into an email):
+      </label>
+      <textarea id="exportOutput" placeholder="Click 'Export my notes' to generate a summary."></textarea>
+    </div>
+
+    <p class="small">
+      This tool is a personal helper and does not guarantee accuracy. Prices, phone numbers,
+      hours, and plan details can change; always verify with the carrier directly before switching.
+      Notes and favorites are saved only in your browser on this device.
+    </p>
+  </div>
+
+  <script>
+    // ---------- DATA ----------
+    // These prices and contacts are approximate and for comparison only.
+    const plans = [
+      // T-MOBILE
+      {
+        carrier: "T-Mobile",
+        planName: "Essentials Choice 55 (Senior)",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "Unlimited data; may be slower when the network is busy. Designed for 55+.",
+        throttleNote: "Data may slow during congestion.",
+        priceOneLine: 50,
+        priceTwoLines: 70,
+        seniorEligible: true,
+        seniorMinAge: 55,
+        seniorPriceTwoLines: 60,
+        floridaOnly: false,
+        transferEase: "No annual contract; supports eSIM on most phones.",
+        supportCustomerPhone: "1-800-937-8997",
+        supportSalesPhone: "1-800-937-8997",
+        supportHours: "Phone & app support available 24/7; in-store help during store hours.",
+        supportWebsite: "https://www.t-mobile.com"
+      },
+      {
+        carrier: "T-Mobile",
+        planName: "Experience More",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "Large bucket of premium data with hotspot, then deprioritized.",
+        throttleNote: "After premium data, speeds may be deprioritized in congestion.",
+        priceOneLine: 85,
+        priceTwoLines: 150,
+        seniorEligible: false,
+        seniorMinAge: null,
+        seniorPriceTwoLines: null,
+        floridaOnly: false,
+        transferEase: "eSIM support; strong 5G in many areas.",
+        supportCustomerPhone: "1-800-937-8997",
+        supportSalesPhone: "1-800-937-8997",
+        supportHours: "Phone & app support available 24/7; in-store help during store hours.",
+        supportWebsite: "https://www.t-mobile.com"
+      },
+
+      // AT&T
+      {
+        carrier: "AT&T",
+        planName: "AT&T 55+ Unlimited",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "Unlimited talk, text, and data; may slow in busy times.",
+        throttleNote: "Data can be slowed temporarily during congestion.",
+        priceOneLine: 40,
+        priceTwoLines: 70,
+        seniorEligible: true,
+        seniorMinAge: 55,
+        seniorPriceTwoLines: 70,
+        floridaOnly: false,
+        transferEase: "Can bundle with internet; in-store and phone support.",
+        supportCustomerPhone: "1-800-331-0500",
+        supportSalesPhone: "1-800-288-2020",
+        supportHours: "Many lines offer 24/7 support; sales typically daytime/evening.",
+        supportWebsite: "https://www.att.com"
+      },
+      {
+        carrier: "AT&T",
+        planName: "Unlimited Premium PL",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "High-speed data that usually isn’t slowed based on total use; hotspot slows after a large allowance.",
+        throttleNote: "Video/hotspot policies apply; see AT&T details.",
+        priceOneLine: 90,
+        priceTwoLines: 160,
+        seniorEligible: false,
+        seniorMinAge: null,
+        seniorPriceTwoLines: null,
+        floridaOnly: false,
+        transferEase: "eSIM on many phones, strong rural coverage in many regions.",
+        supportCustomerPhone: "1-800-331-0500",
+        supportSalesPhone: "1-800-288-2020",
+        supportHours: "Many lines offer 24/7 support; sales typically daytime/evening.",
+        supportWebsite: "https://www.att.com"
+      },
+
+      // VERIZON
+      {
+        carrier: "Verizon",
+        planName: "Unlimited Plus",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "On-device data is effectively unlimited; hotspot slows after a certain hotspot limit.",
+        throttleNote: "Hotspot and some international data have limits.",
+        priceOneLine: 90,
+        priceTwoLines: 160,
+        seniorEligible: false,
+        seniorMinAge: null,
+        seniorPriceTwoLines: null,
+        floridaOnly: false,
+        transferEase: "Strong coverage; eSIM on newer phones.",
+        supportCustomerPhone: "1-800-922-0204",
+        supportSalesPhone: "1-800-256-4646",
+        supportHours: "Phone support available 24/7; stores have local hours.",
+        supportWebsite: "https://www.verizon.com"
+      },
+      {
+        carrier: "Verizon",
+        planName: "55+ Unlimited (Florida-only)",
+        isMajor: true,
+        unlimited: true,
+        premiumDataInfo: "Unlimited talk, text, data; for 55+ customers with Florida billing address.",
+        throttleNote: "Data may be deprioritized when towers are busy; hotspot limits apply.",
+        priceOneLine: 45,
+        priceTwoLines: 80,
+        seniorEligible: true,
+        seniorMinAge: 55,
+        seniorPriceTwoLines: 80,
+        floridaOnly: true,
+        transferEase: "Requires Florida billing address; in-store or online assistance to switch.",
+        supportCustomerPhone: "1-800-922-0204",
+        supportSalesPhone: "1-800-256-4646",
+        supportHours: "Phone support available 24/7; stores have local hours.",
+        supportWebsite: "https://www.verizon.com"
+      },
+
+      // BOOST MOBILE
+      {
+        carrier: "Boost Mobile",
+        planName: "Unlimited (example plan)",
+        isMajor: false,
+        unlimited: true,
+        premiumDataInfo: "Large high-speed data amount, then reduced speeds if you use more.",
+        throttleNote: "Data may slow after high-speed allowance or when the network is busy.",
+        priceOneLine: 40,
+        priceTwoLines: 70,
+        seniorEligible: false,
+        seniorMinAge: null,
+        seniorPriceTwoLines: null,
+        floridaOnly: false,
+        transferEase: "Prepaid, bring-your-own-phone options; some phones locked for a period.",
+        supportCustomerPhone: "1-833-502-6678",
+        supportSalesPhone: "1-866-957-7772",
+        supportHours: "Generally daytime and evening; check website for current hours.",
+        supportWebsite: "https://www.boostmobile.com"
+      },
+
+      // GOOGLE FI
+      {
+        carrier: "Google Fi",
+        planName: "Unlimited Plus",
+        isMajor: false,
+        unlimited: true,
+        premiumDataInfo: "Unlimited calls and texts; high-speed data up to a threshold then slower.",
+        throttleNote: "Speeds may be slower after high-usage thresholds; see Fi details.",
+        priceOneLine: 70,
+        priceTwoLines: 120,
+        seniorEligible: false,
+        seniorMinAge: null,
+        seniorPriceTwoLines: null,
+        floridaOnly: false,
+        transferEase: "Uses eSIM on many phones; managed through the Fi app and Google account.",
+        supportCustomerPhone: "1-844-TALK-2-FI",
+        supportSalesPhone: "1-844-TALK-2-FI",
+        supportHours: "Support available 24/7 via phone, app, and web.",
+        supportWebsite: "https://fi.google.com"
+      }
+    ];
+
+    const NOTES_STORAGE_KEY = "cellPlanNotes_v2";
+    const FAVORITES_STORAGE_KEY = "cellPlanFavorites_v2";
+
+    function loadMap(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+    function saveMap(key, map) {
+      try { localStorage.setItem(key, JSON.stringify(map)); } catch {}
+    }
+
+    function planKey(plan) {
+      return plan.carrier + "::" + plan.planName;
+    }
+
+    const notesMap = loadMap(NOTES_STORAGE_KEY);
+    const favoritesMap = loadMap(FAVORITES_STORAGE_KEY);
+
+    const lineCountSelect = document.getElementById("lineCount");
+    const isSeniorCheckbox = document.getElementById("isSenior");
+    const majorOnlyCheckbox = document.getElementById("majorOnly");
+    const unlimitedOnlyCheckbox = document.getElementById("unlimitedOnly");
+    const favoritesOnlyCheckbox = document.getElementById("favoritesOnly");
+    const includeFloridaCheckbox = document.getElementById("includeFlorida");
+    const tableBody = document.querySelector("#plansTable tbody");
+    const summaryItemsDiv = document.querySelector("#summary .summary-items");
+    const summaryHint = document.getElementById("summaryHint");
+    const exportBtn = document.getElementById("exportBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const exportOutput = document.getElementById("exportOutput");
+    const lastRefreshedEl = document.getElementById("lastRefreshed");
+
+    function formatPrice(value) {
+      if (value == null) return "—";
+      return "$" + value.toFixed(0) + "/mo";
+    }
+
+    function computeEffectivePrice(plan, lines, isSenior) {
+      if (lines === 2) {
+        if (isSenior && plan.seniorEligible && plan.seniorPriceTwoLines != null) {
+          return plan.seniorPriceTwoLines;
+        }
+        if (plan.priceTwoLines != null) return plan.priceTwoLines;
+        if (plan.priceOneLine != null) return plan.priceOneLine * 2;
+        return null;
+      } else {
+        if (plan.priceOneLine != null) return plan.priceOneLine;
+        if (plan.priceTwoLines != null) return plan.priceTwoLines / 2;
+        return null;
+      }
+    }
+
+    function updateLastRefreshed() {
+      const now = new Date();
+      lastRefreshedEl.textContent = "Last refreshed: " + now.toLocaleString();
+    }
+
+    function renderSummary(filtered, lines, isSenior, favoritesOnly) {
+      summaryItemsDiv.innerHTML = "";
+      if (!filtered.length) {
+        summaryHint.textContent = favoritesOnly
+          ? "No favorites yet. Tap the star beside a plan to mark it, then turn favorites off to see all plans again."
+          : "No plans match these filters. Try turning off some filters.";
+        return;
+      }
+
+      const top3 = filtered.slice(0, 3);
+      for (const plan of top3) {
+        const key = planKey(plan);
+        const isFav = !!favoritesMap[key];
+
+        const card = document.createElement("div");
+        card.className = "summary-card";
+        const star = isFav ? "★ " : "";
+        card.innerHTML = `
+          <strong>${star}${plan.carrier}</strong>
+          <span>${plan.planName}</span><br>
+          <span class="summary-price">${formatPrice(plan.effectivePrice)}</span>
+          <span class="small"> for ${lines} line${lines > 1 ? "s" : ""}${isSenior ? ", 55+ where eligible" : ""}</span><br>
+          <span class="small">${plan.unlimited ? "Unlimited; " + plan.throttleNote : "Metered data"}</span>
+        `;
+        summaryItemsDiv.appendChild(card);
+      }
+
+      summaryHint.textContent = top3.length < 3 && !favoritesOnly
+        ? "Only a few plans match. Try changing filters to see more options."
+        : "";
+    }
+
+    function renderTable() {
+      const lines = parseInt(lineCountSelect.value, 10);
+      const isSenior = isSeniorCheckbox.checked;
+      const majorsOnly = majorOnlyCheckbox.checked;
+      const unlimitedOnly = unlimitedOnlyCheckbox.checked;
+      const favoritesOnly = favoritesOnlyCheckbox.checked;
+      const includeFlorida = includeFloridaCheckbox.checked;
+
+      let filtered = plans.filter(p => {
+        if (majorsOnly && !p.isMajor) return false;
+        if (unlimitedOnly && !p.unlimited) return false;
+        if (p.floridaOnly && !includeFlorida) return false;
+        return true;
+      });
+
+      if (favoritesOnly) {
+        filtered = filtered.filter(p => favoritesMap[planKey(p)]);
+      }
+
+      filtered = filtered
+        .map(p => Object.assign({}, p, {
+          effectivePrice: computeEffectivePrice(p, lines, isSenior)
+        }))
+        .filter(p => p.effectivePrice != null)
+        .sort((a, b) => a.effectivePrice - b.effectivePrice);
+
+      renderSummary(filtered, lines, isSenior, favoritesOnly);
+      updateLastRefreshed();
+
+      tableBody.innerHTML = "";
+      if (!filtered.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 8;
+        td.innerHTML = '<span class="small">No plans match these filters. Try turning off "Major only", "Unlimited", or enabling Florida-only plans.</span>';
+        tr.appendChild(td);
+        tableBody.appendChild(tr);
+        return;
+      }
+
+      for (const plan of filtered) {
+        const key = planKey(plan);
+        const isFav = !!favoritesMap[key];
+        const savedNote = notesMap[key] || "";
+
+        const tr = document.createElement("tr");
+
+        // Carrier / Plan + badges + star
+        const tdPlan = document.createElement("td");
+        const starSpan = document.createElement("span");
+        starSpan.className = "favorite-star" + (isFav ? " on" : "");
+        starSpan.textContent = isFav ? "★" : "☆";
+        starSpan.title = "Click to toggle favorite";
+        starSpan.addEventListener("click", () => {
+          if (favoritesMap[key]) {
+            delete favoritesMap[key];
+          } else {
+            favoritesMap[key] = true;
+          }
+          saveMap(FAVORITES_STORAGE_KEY, favoritesMap);
+          renderTable();
+        });
+        tdPlan.appendChild(starSpan);
+
+        const badges = [];
+        badges.push(`<span class="pill ${plan.isMajor ? "pill-major" : "pill-mvno"}">${plan.isMajor ? "Major" : "Budget/MVNO"}</span>`);
+        if (plan.seniorEligible) badges.push('<span class="pill pill-senior">55+ option</span>');
+        if (plan.floridaOnly) badges.push('<span class="pill pill-florida">Florida only</span>');
+
+        const infoDiv = document.createElement("div");
+        infoDiv.innerHTML = `
+          <strong>${plan.carrier}</strong><br>
+          ${plan.planName}<br>
+          ${badges.join(" ")}
+        `;
+        tdPlan.appendChild(infoDiv);
+        tr.appendChild(tdPlan);
+
+        // Effective price
+        const tdPrice = document.createElement("td");
+        tdPrice.innerHTML = `
+          <span class="price">${formatPrice(plan.effectivePrice)}</span><br>
+          <span class="small">for ${lines} line${lines > 1 ? "s" : ""}${isSenior ? ", 55+ where eligible" : ""}</span>
+        `;
+        tr.appendChild(tdPrice);
+
+        // Unlimited & slowing
+        const tdUnlimited = document.createElement("td");
+        tdUnlimited.innerHTML = plan.unlimited
+          ? `<strong>Unlimited</strong><br><span class="small">${plan.throttleNote}</span>`
+          : "Metered data";
+        tr.appendChild(tdUnlimited);
+
+        // Premium / hotspot info
+        const tdPremium = document.createElement("td");
+        tdPremium.innerHTML = `<span class="small">${plan.premiumDataInfo}</span>`;
+        tr.appendChild(tdPremium);
+
+        // Std 2-line price
+        const tdStdTwo = document.createElement("td");
+        tdStdTwo.textContent = formatPrice(plan.priceTwoLines);
+        tr.appendChild(tdStdTwo);
+
+        // 55+ 2-line price
+        const tdSeniorTwo = document.createElement("td");
+        tdSeniorTwo.textContent = plan.seniorEligible
+          ? formatPrice(plan.seniorPriceTwoLines)
+          : "—";
+        tr.appendChild(tdSeniorTwo);
+
+        // Contact & hours
+        const tdContact = document.createElement("td");
+        const contactDiv = document.createElement("div");
+        contactDiv.className = "contact-links";
+
+        if (plan.supportCustomerPhone) {
+          const supportLink = document.createElement("a");
+          supportLink.href = "tel:" + plan.supportCustomerPhone.replace(/[^0-9+]/g, "");
+          supportLink.textContent = "Call support";
+          supportLink.title = plan.supportCustomerPhone;
+          contactDiv.appendChild(supportLink);
+        }
+
+        if (plan.supportSalesPhone) {
+          const salesLink = document.createElement("a");
+          salesLink.href = "tel:" + plan.supportSalesPhone.replace(/[^0-9+]/g, "");
+          salesLink.textContent = "Call sales";
+          salesLink.title = plan.supportSalesPhone;
+          contactDiv.appendChild(salesLink);
+        }
+
+        if (plan.supportWebsite) {
+          const webLink = document.createElement("a");
+          webLink.href = plan.supportWebsite;
+          webLink.target = "_blank";
+          webLink.rel = "noopener noreferrer";
+          webLink.textContent = "Website";
+          contactDiv.appendChild(webLink);
+        }
+
+        const hoursSpan = document.createElement("div");
+        hoursSpan.className = "small";
+        hoursSpan.textContent = plan.supportHours || "";
+        contactDiv.appendChild(hoursSpan);
+
+        const easeSpan = document.createElement("div");
+        easeSpan.className = "small";
+        easeSpan.textContent = plan.transferEase || "";
+        contactDiv.appendChild(easeSpan);
+
+        tdContact.appendChild(contactDiv);
+        tr.appendChild(tdContact);
+
+        // Notes
+        const tdNotes = document.createElement("td");
+        const textarea = document.createElement("textarea");
+        textarea.className = "plan-notes";
+        textarea.value = savedNote;
+        textarea.placeholder = "Coverage at home? At church? Promo details? Your experience.";
+        textarea.addEventListener("input", () => {
+          notesMap[key] = textarea.value;
+          saveMap(NOTES_STORAGE_KEY, notesMap);
+        });
+        tdNotes.appendChild(textarea);
+        tr.appendChild(tdNotes);
+
+        tableBody.appendChild(tr);
+      }
+    }
+
+    function exportNotes() {
+      const lines = parseInt(lineCountSelect.value, 10);
+      const isSenior = isSeniorCheckbox.checked;
+
+      let out = "";
+      out += `Cell plan notes (for ${lines} line${lines > 1 ? "s" : ""}${isSenior ? ", 55+ where eligible" : ""})\n`;
+      out += "------------------------------------------------------------\n\n";
+
+      let any = false;
+      for (const plan of plans) {
+        const key = planKey(plan);
+        const note = (notesMap[key] || "").trim();
+        if (!note) continue;
+        any = true;
+        const effectivePrice = computeEffectivePrice(plan, lines, isSenior);
+        const isFav = !!favoritesMap[key];
+
+        out += `${plan.carrier} – ${plan.planName}\n`;
+        out += `Favorite: ${isFav ? "Yes" : "No"}\n`;
+        out += `Price estimate: ${effectivePrice != null ? formatPrice(effectivePrice) : "n/a"}\n`;
+        out += `Unlimited: ${plan.unlimited ? "Yes" : "No"}\n`;
+        out += `Support phone: ${plan.supportCustomerPhone || "See website"}\n`;
+        out += `Sales phone: ${plan.supportSalesPhone || "See website"}\n`;
+        out += `Website: ${plan.supportWebsite || "n/a"}\n`;
+        out += `Notes: ${note}\n\n`;
+      }
+
+      if (!any) {
+        out += "No notes yet. Add notes in the table, then export again.";
+      }
+
+      exportOutput.value = out;
+      exportOutput.focus();
+      exportOutput.select();
+    }
+
+    [lineCountSelect, isSeniorCheckbox, majorOnlyCheckbox, unlimitedOnlyCheckbox,
+     favoritesOnlyCheckbox, includeFloridaCheckbox].forEach(el =>
+      el.addEventListener("change", renderTable)
+    );
+
+    exportBtn.addEventListener("click", exportNotes);
+    refreshBtn.addEventListener("click", renderTable);
+
+    renderTable();
+    updateLastRefreshed();
+
+    // PWA service worker registration (safe to leave; does nothing if files not present)
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
